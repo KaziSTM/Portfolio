@@ -189,29 +189,115 @@ Algeria Geo هي حزمة Laravel تهدف إلى توفير **بيانات جغ
                 'type' => ProjectType::PACKAGE,
                 'slug' => Str::slug('Subscriptions Package'),
                 'name' => 'Laravel Subscriptions',
-                'header' => 'Flexible subscription engine with feature-based limitations.',
+                'header' => [
+                    'en' => 'SaaS subscription plans, feature access, and usage quotas for Laravel.',
+                    'fr' => 'Gestion des abonnements SaaS, des accès et des quotas d’utilisation dans Laravel.',
+                    'ar' => 'إدارة اشتراكات SaaS والتحكم في الوصول إلى الميزات وحصص الاستخدام في Laravel.',
+                ],
                 'description' => [
-                    'en' => 'Modular SaaS subscription engine for Laravel supporting feature-based limitations, period resets, and flexible billing logic.',
-                    'fr' => 'Moteur d’abonnement SaaS modulaire pour Laravel gérant les limitations de fonctionnalités, la réinitialisation des périodes et la facturation.',
-                    'ar' => 'محرك اشتراكات مرن لتطبيقات SaaS في لارافيل يوفر إدارة الباقات، القيود الديناميكية للميزات، وبنية قابلة للتوسع.',
+                    'en' => 'An open-source Laravel package for managing the subscription lifecycle, configuring feature access by plan, and tracking usage against quotas with configurable reset periods.',
+                    'fr' => 'Un package Laravel open source pour gérer le cycle de vie des abonnements, configurer l’accès aux fonctionnalités par offre et suivre la consommation de quotas qui se renouvellent à intervalles configurables.',
+                    'ar' => 'حزمة Laravel مفتوحة المصدر لإدارة دورة حياة الاشتراكات، وتحديد الميزات المتاحة لكل باقة، وتتبع الاستهلاك وفق حصص تُجدّد على فترات قابلة للتخصيص.',
                 ],
                 'link' => 'https://github.com/KaziSTM/subscriptions',
                 'main_tags' => [
                     ProjectRole::BACKEND,
                 ],
-                'is_active' => true,
                 'tags' => [
                     'Laravel Package',
                     'SaaS',
-                    'Billing',
-                    'Architecture',
+                    'Subscription Management',
+                    'Usage Tracking',
                 ],
-                'details' => '# Laravel Subscriptions — Modular SaaS Billing Engine
+                'is_in_progress' => false,
+                'details' => [
+                    'en' => '# Laravel Subscriptions — Designing Feature Access and Usage Quotas for SaaS
 
-A flexible subscription system built for SaaS applications, focusing on feature-based limitations and scalable architecture.
+Laravel Subscriptions is an open-source Laravel package for applications that need to manage recurring plans, control access to features, and track how much of each allowance a subscriber has used.
 
-Designed to support complex billing logic while remaining extensible and developer-friendly.',
-                'is_featured' => true,
+## The Challenge
+
+A SaaS plan can include both features that are switched on or off and allowances that change over time. For example, a plan might unlock exports, allow five seats, and include 1,000 API calls per month. The application also needs to account for trials, grace periods, plan changes, cancellations, and renewals.
+
+When those rules live across controllers and individual features, changing a plan can mean updating the same logic in several places.
+
+## The Approach
+
+The package separates the definition of a feature from the value assigned to it on each plan.
+
+- A `Limitation` defines a reusable feature or quota with a stable slug and translatable metadata.
+- A `Feature` links that definition to a plan and stores its value, such as enabled access or a numeric allowance.
+- A `Subscription` links a subscriber to a plan and tracks its lifecycle.
+- A `SubscriptionUsage` record tracks consumption for a feature and, when configured, when that usage period expires.
+
+Laravel middleware checks active subscriptions and plan features at the route level. It can resolve the subscriber from a bound route model, the current Filament tenant, or the authenticated user. The package also provides configurable Eloquent models and an Artisan installer.
+
+## My Contribution
+
+I extended `laravelcm/laravel-subscriptions` with a reusable limitation model that gives feature definitions a shared identity and translatable metadata. I added plan queries for finding plans by limitation, middleware for checking subscriptions and features, and an Artisan command to simplify installation.
+
+## Outcome
+
+Applications can use the same feature identifier across multiple plans while assigning different values to each. A Basic plan can include 1,000 API calls per month and a Pro plan 10,000. The application can check access, record consumption, and display the remaining allowance using the same package API.
+
+## Takeaways
+
+Separating the feature definition, the plan allowance, and actual consumption makes subscription rules easier to change. Each can evolve independently as new plans and features are introduced.',
+
+                    'fr' => '# Laravel Subscriptions — Gestion des fonctionnalités et des quotas pour les applications SaaS
+
+Laravel Subscriptions est un package Laravel open source pour gérer les offres récurrentes, contrôler l’accès aux fonctionnalités et suivre la consommation des abonnés.
+
+## Le défi
+
+Une offre peut ouvrir l’accès aux exports, autoriser cinq utilisateurs et inclure 1 000 appels API par mois. Ces règles doivent rester cohérentes pendant les essais, les changements d’offre, les résiliations et les renouvellements.
+
+## L’approche
+
+- `Limitation` définit une fonctionnalité ou un quota réutilisable, avec un identifiant stable et des libellés traduisibles.
+- `Feature` associe cette définition à une offre et fixe la valeur qui lui est propre.
+- `Subscription` suit le cycle de vie de l’abonnement et `SubscriptionUsage` enregistre la consommation.
+- Des middlewares Laravel vérifient l’abonnement actif et les fonctionnalités de l’offre au niveau des routes.
+
+## Ma contribution
+
+J’ai étendu `laravelcm/laravel-subscriptions` en introduisant le modèle `Limitation`, des requêtes pour retrouver les offres par fonctionnalité, des middlewares de contrôle d’accès et une commande Artisan pour faciliter l’installation.
+
+## Résultat
+
+Une même fonctionnalité peut être proposée dans plusieurs offres, chacune avec son propre quota. L’application peut vérifier l’accès, enregistrer la consommation et afficher le solde restant via la même API.
+
+## Conclusion
+
+La séparation entre la définition d’une fonctionnalité, le quota de l’offre et la consommation réelle facilite l’évolution des abonnements.',
+
+                    'ar' => '# Laravel Subscriptions — إدارة الميزات وحصص الاستخدام في تطبيقات SaaS
+
+Laravel Subscriptions حزمة Laravel مفتوحة المصدر لإدارة الباقات المتجددة، والتحكم في الوصول إلى الميزات، وتتبع استهلاك المشتركين.
+
+## التحدي
+
+قد تتيح باقة واحدة تصدير البيانات، وتسمح بإضافة خمسة مستخدمين، وتشمل ألف طلب API شهريًا. يجب أن تظل هذه القواعد متسقة خلال فترات التجربة وعند تغيير الباقات أو إلغائها أو تجديدها.
+
+## الحل
+
+- يعرّف `Limitation` الميزة أو الحصة بمعرّف ثابت وبيانات قابلة للترجمة.
+- يربط `Feature` هذا التعريف بالباقة ويحدد القيمة الخاصة بها.
+- يتابع `Subscription` دورة حياة الاشتراك، ويسجّل `SubscriptionUsage` الاستهلاك.
+- تتحقق وسائط Laravel من الاشتراك النشط والميزات المتاحة على مستوى المسارات.
+
+## مساهمتي
+
+وسّعت حزمة `laravelcm/laravel-subscriptions` بإضافة نموذج `Limitation`، واستعلامات للعثور على الباقات بحسب الميزات، ووسائط للتحكم في الوصول، وأمر Artisan لتسهيل التثبيت.
+
+## النتيجة
+
+يمكن تقديم الميزة نفسها في عدة باقات بحصة مختلفة لكل منها. ويستطيع التطبيق التحقق من إمكانية الوصول، وتسجيل الاستهلاك، وعرض الحصة المتبقية عبر واجهة برمجية واحدة.
+
+## الخلاصة
+
+يسهّل فصل تعريف الميزة عن حصة الباقة والاستهلاك الفعلي تعديل قواعد الاشتراك وإضافة باقات وميزات جديدة.',
+                ],
             ],
             [
                 'company' => null,
