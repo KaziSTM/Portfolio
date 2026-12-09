@@ -19,10 +19,10 @@
         "eslint-config-prettier": "^10.1.8",
         "eslint-plugin-oxlint": "~1.60.0",
         "eslint-plugin-vue": "~10.8.0",
-        "laravel-vite-plugin": "^3.1",
+        "laravel-vite-plugin": "^2.1.0",
         "oxlint": "~1.60.0",
         "prettier": "3.8.3",
-        "vite": "^8.0.8"
+        "vite": "^6.2.7"
     },
     "dependencies": {
         "@fontsource-variable/cairo": "^5.2.7",
@@ -30,12 +30,12 @@
         "@fontsource-variable/lexend": "^5.2.11",
         "@fontsource/gochi-hand": "^5.2.8",
         "@fontsource/mr-dafoe": "^5.2.8",
-        "@inertiajs/vite": "^3.2.0",
+        "@inertiajs/vite": "^3.0.1",
         "@inertiajs/vue3": "^3.2.0",
         "@tailwindcss/forms": "^0.5.11",
-        "@tailwindcss/typography": "^0.5.19",
+        "@tailwindcss/typography": "^0.5.4",
         "@vitejs/plugin-vue": "^6.0.7",
-        "flowbite": "^4.0.1",
+        "flowbite": "^2.3.0",
         "gsap": "^3.15.0",
         "ogl": "^1.0.11",
         "tailwind-scrollbar": "^4.0.2",

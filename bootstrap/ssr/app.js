@@ -4,7 +4,7 @@ import { createInertiaApp, router } from "@inertiajs/vue3";
 import createServer from "@inertiajs/vue3/server";
 import { renderToString } from "vue/server-renderer";
 //#region resources/js/app.js
-var appName = "Portfolio";
+var appName = "Laravel";
 router.on("navigate", (event) => {
 	const locale = event.detail.page.props.locale;
 	document.documentElement.lang = locale;
