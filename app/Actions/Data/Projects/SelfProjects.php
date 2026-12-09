@@ -372,6 +372,109 @@ Vargo هي منصة تهدف إلى **توحيد و تبسيط دمج خدمات
 هذا المشروع يبرز أهمية **تصميم APIs والطبقات الوسيطة**.',
                 ],
             ],
+            [
+                'company' => null,
+                'type' => ProjectType::PACKAGE,
+                'slug' => Str::slug('Laravel Scoped Backup'),
+                'name' => 'Laravel Scoped Backup',
+                'header' => [
+                    'en' => 'Full database backups and scoped Eloquent restores for Laravel.',
+                    'fr' => 'Sauvegardes complètes et restaurations ciblées de données Eloquent pour Laravel.',
+                    'ar' => 'نسخ احتياطي كامل لقواعد البيانات واستعادة انتقائية لبيانات Eloquent في لارافيل.',
+                ],
+                'description' => [
+                    'en' => 'Open-source Laravel package for full database disaster recovery and selective backup and restore of Eloquent models and relationships, with archive verification, dry runs, and backup monitoring.',
+                    'fr' => 'Package Laravel open source pour la reprise après sinistre et la sauvegarde et restauration ciblées de modèles Eloquent et de leurs relations, avec contrôle des archives, simulation et supervision.',
+                    'ar' => 'حزمة لارافيل مفتوحة المصدر للتعافي من الكوارث والنسخ الاحتياطي والاستعادة الانتقائية لنماذج Eloquent وعلاقاتها، مع التحقق من سلامة الأرشيفات ومحاكاة الاستعادة ومراقبة النسخ الاحتياطية.',
+                ],
+                'link' => 'https://github.com/KaziSTM/laravel-scoped-backup',
+                'main_tags' => [
+                    ProjectRole::BACKEND,
+                ],
+                'tags' => [
+                    'Laravel Package',
+                    'Database Backup',
+                    'Disaster Recovery',
+                    'Eloquent',
+                    'Data Portability',
+                ],
+                'is_in_progress' => false,
+                'is_featured' => false,
+                'details' => [
+                    'en' => <<<'MARKDOWN'
+# Laravel Scoped Backup — Database Backup and Selective Recovery
+
+Laravel Scoped Backup is an open-source package that combines **full database backups** with **selective Eloquent backup and restore**.
+
+## The Challenge
+
+A full database dump is useful for disaster recovery. In a shared SaaS database, a recovery request may concern just one tenant, workspace, or company and its related records. Selected data may also need to move from production to a staging or development environment.
+
+## The Approach
+
+- **Full database backups** use native tools or backup APIs for PostgreSQL, MySQL, MariaDB, and SQLite.
+- **Scoped backups** stream selected Eloquent models and declared relationships into portable JSON Lines archives. Restores can match records using natural keys, such as a company slug, and insert or update them in chunks.
+- **Restore validation** uses SHA-256 checksums to verify archives. A scoped restore can run in dry-run mode to validate the dataset and record matching without writing to the database.
+- **Retention and monitoring** prune expired archives while preserving their audit records. An Artisan health check can flag stale backups, archive corruption, and unexpected drops in backup size.
+
+## My Contribution
+
+I designed and implemented the two backup workflows, the scoped export and restore pipeline, and the archive verification, retention, and health checks. I exposed the workflows through Artisan commands and Laravel action classes.
+
+## Outcome
+
+A Laravel team can keep full backups for disaster recovery while exporting or restoring a specific dataset when only one part of the application needs attention.
+MARKDOWN,
+                    'fr' => <<<'MARKDOWN'
+# Laravel Scoped Backup — Sauvegarde et restauration ciblée
+
+Laravel Scoped Backup est un package open source qui combine **la sauvegarde complète des bases de données** et **la sauvegarde et la restauration ciblées de données Eloquent**.
+
+## Le défi
+
+Une sauvegarde complète sert à la reprise après sinistre. Dans une base SaaS partagée, une demande de restauration peut concerner uniquement un client, un espace de travail ou une entreprise et ses données associées. Il peut aussi être nécessaire de transférer un sous-ensemble de données de la production vers la préproduction ou le développement.
+
+## L’approche
+
+- **Sauvegarde complète** avec les outils ou API natifs de PostgreSQL, MySQL, MariaDB et SQLite.
+- **Sauvegarde ciblée** des modèles Eloquent sélectionnés et de leurs relations déclarées, exportés en flux au format JSON Lines. La restauration peut retrouver les enregistrements par clé naturelle, comme le slug d’une entreprise, puis les insérer ou les mettre à jour par lots.
+- **Validation de la restauration** avec contrôle d’intégrité SHA-256 et simulation d’une restauration ciblée sans écriture en base.
+- **Rétention et supervision** avec suppression des archives expirées, conservation des traces d’audit et détection des sauvegardes trop anciennes, des archives corrompues et des baisses inhabituelles de taille.
+
+## Ma contribution
+
+J’ai conçu et développé les deux modes de sauvegarde, le processus d’export et de restauration ciblés, ainsi que les contrôles d’intégrité, de rétention et de supervision. Ces fonctionnalités sont accessibles via des commandes Artisan et des classes d’action Laravel.
+
+## Résultat
+
+Une équipe Laravel peut conserver des sauvegardes complètes pour la reprise après sinistre et exporter ou restaurer un jeu de données précis selon ses besoins.
+MARKDOWN,
+                    'ar' => <<<'MARKDOWN'
+# Laravel Scoped Backup — النسخ الاحتياطي والاستعادة الانتقائية
+
+Laravel Scoped Backup حزمة مفتوحة المصدر تجمع بين **النسخ الاحتياطي الكامل لقواعد البيانات** و**النسخ الاحتياطي والاستعادة الانتقائية لبيانات Eloquent**.
+
+## التحدي
+
+تُستخدم النسخة الكاملة من قاعدة البيانات للتعافي من الكوارث. لكن في تطبيقات SaaS التي تشترك فيها عدة جهات في قاعدة بيانات واحدة، قد يقتصر طلب الاستعادة على بيانات عميل أو مساحة عمل أو شركة واحدة والسجلات المرتبطة بها. وقد يحتاج الفريق أيضًا إلى نقل مجموعة محددة من بيانات الإنتاج إلى بيئة الاختبار أو التطوير.
+
+## الحل
+
+- **نسخ احتياطي كامل** باستخدام أدوات أو واجهات النسخ الأصلية في PostgreSQL وMySQL وMariaDB وSQLite.
+- **نسخ احتياطي انتقائي** يصدّر نماذج Eloquent المحددة وعلاقاتها المعرّفة تدريجيًا بصيغة JSON Lines. ويمكن عند الاستعادة مطابقة السجلات بمفاتيح طبيعية، مثل المعرّف النصي للشركة، ثم إدراجها أو تحديثها على دفعات.
+- **التحقق قبل الاستعادة** باستخدام بصمات SHA-256 لفحص سلامة الأرشيفات، مع إمكانية محاكاة الاستعادة الانتقائية دون الكتابة إلى قاعدة البيانات.
+- **سياسات الاحتفاظ والمراقبة** لحذف الأرشيفات منتهية الصلاحية مع حفظ سجلات التدقيق، ورصد النسخ القديمة أو التالفة والانخفاض غير المعتاد في حجمها.
+
+## مساهمتي
+
+صممت وطوّرت مساري النسخ الاحتياطي وآلية التصدير والاستعادة الانتقائية، إلى جانب وظائف التحقق من سلامة الأرشيفات وسياسات الاحتفاظ والمراقبة. وأتحت هذه الوظائف عبر أوامر Artisan وفئات الإجراءات في Laravel.
+
+## النتيجة
+
+يمكن لفريق يعمل بلارافيل الاحتفاظ بنسخ كاملة للتعافي من الكوارث، وتصدير أو استعادة مجموعة محددة من البيانات عند الحاجة.
+MARKDOWN,
+                ],
+            ],
         ];
     }
 
@@ -1275,6 +1378,540 @@ TradeConnect هي **منصة B2B متعددة المستأجرين موجهة ل
 ## الخلاصة
 
 كان TradeConnect مشروعًا مؤسسيًا غنيًا من الناحية التقنية، حيث جمع بين **Multi-Tenancy وModular Architecture وRBAC والبيانات المكانية والعمليات الميدانية وإدارة المخزون وREST APIs وسجلات التدقيق متعددة الأشكال** ضمن بنية Laravel قابلة للتوسع.',
+                ],
+            ],
+            [
+                'company' => null,
+                'slug' => Str::slug('rentAGame'),
+                'type' => ProjectType::PROJECT,
+                'name' => 'rentAGame',
+                'header' => [
+                    'en' => 'Peer-to-peer physical video game rental marketplace and booking platform.',
+                    'fr' => 'Marketplace de location de jeux vidéo physiques entre particuliers et plateforme de réservation.',
+                    'ar' => 'منصة وسوق إلكتروني لتأجير ألعاب الفيديو الفعلية بين الأفراد وحجزها بأمان.',
+                ],
+                'description' => [
+                    'en' => 'Community-driven peer-to-peer marketplace connecting gamers to rent, list, and exchange physical video games with secure deposits, Stripe payments, integrated messaging, and dispute management.',
+                    'fr' => 'Plateforme communautaire de location de jeux vidéo physiques entre particuliers, intégrant la réservation sécurisée, les dépôts de garantie Stripe, la messagerie en temps réel et la gestion des litiges.',
+                    'ar' => 'منصة مجتمعية لتأجير ألعاب الفيديو المادية بين المستخدمين، تتيح نشر الإعلانات، الحجز الآمن، حجز مبالغ التأمين عبر Stripe، المراسلة الفورية، وإدارة النزاعات.',
+                ],
+                'link' => 'https://github.com/KaziSTM/rentAgame',
+                'main_tags' => [
+                    ProjectRole::FULLSTACK,
+                ],
+                'is_featured' => true,
+                'is_in_progress' => true,
+                'tags' => [
+                    'P2P Marketplace',
+                    'TALL Stack',
+                    'Livewire',
+                    'Filament',
+                    'Stripe Payments',
+                    'Dispute Management',
+                    'Real-Time Chat',
+                ],
+                'start' => '2026-07-01',
+                'end' => '2026-11-10',
+                'details' => [
+                    'en' => '# rentAGame — Building a Secure Peer-to-Peer Video Game Rental Marketplace
+rentAGame is a **peer-to-peer marketplace designed to connect gamers and game owners**, allowing users to list, discover, and rent physical video games through a trusted and fully managed rental workflow.
+The project addresses the high cost of purchasing physical console games and the underutilization of personal libraries by turning them into an accessible, circular gaming economy.
+## The Challenge
+Building a reliable C2C physical rental marketplace introduces unique trust, logistical, and transaction risks:
+- **Security & Asset Protection**: Protecting owners from game theft, loss, or disc damage without prohibitive friction for renters
+- **Complex Reservation Cycles**: Managing date-based availability, booking approvals, extensions, and mutual return confirmations
+- **Escrow & Deposit Handling**: Authorizing security deposits, processing rental fees, releasing payouts, and handling dispute refunds
+- **Direct Handover & Communication**: Facilitating coordination between parties via integrated real-time messaging while maintaining platform safety
+- **Platform Integrity & Moderation**: Providing administrators with tools to mediate disputes, review claims, and monitor listing quality
+## The Approach
+rentAGame was designed with a **transaction-first architecture**, prioritizing user trust, transparency, and operational flow at every step.
+Key architectural and product decisions included:
+- **State-Driven Rental Workflow**: Modeled reservations through strict state machines (pending, approved, active, returned, completed, disputed) with automated transitions and verification codes
+- **Two-Tier Financial Pipeline**: Powered by Stripe to handle rental payments, pre-authorized security deposit holds, and split disbursements upon successful inspection
+- **Dynamic Catalog & Discovery**: Interactive browsing filtered by console platforms (PlayStation, Xbox, Nintendo Switch), genres, geographic proximity, and availability
+- **Built-in Mediation & Messaging**: Direct contextual chat per reservation with administrative oversight and dispute resolution workflows
+- **Unified Portal with Filament**: Robust administrative back-office for managing listings, processing disputes, monitoring financial audits, and platform configuration
+From a technical perspective:
+- Built on the modern **TALL stack** (Laravel, Livewire, Tailwind CSS, Alpine.js) paired with **Filament**
+- Optimized with reactive components for real-time booking calculations and schedule availability checks
+- Implemented **Firebase Cloud Messaging (FCM)** for instant rental updates, reservation approvals, and chat notifications
+- Backed by automated **Pest tests** covering reservation state transitions, dispute handling, and deposit lifecycle
+## My Contribution
+- Architected the complete backend data model, multi-status reservation engine, and deposit escrow system
+- Built responsive, interactive user experiences with Livewire and Tailwind CSS
+- Integrated Stripe for payments, automated deposit holds, and refund processing
+- Implemented the admin management and dispute moderation portal using Filament
+- Engineered real-time chat, transactional notifications, and review mechanisms
+- Wrote automated Pest test suites ensuring reliable financial and booking business logic
+## Outcome
+The platform provides a complete end-to-end ecosystem that:
+- Lowers the barrier to accessing console games through affordable short-term rentals
+- Protects game owners through automated security deposits and verified user profiles
+- Streamlines the entire rental cycle from discovery to return confirmation with minimal friction
+- Offers a production-grade administrative dashboard for managing community safety and financial operations
+## Takeaways
+C2C asset-sharing platforms succeed or fail on trust mechanisms and state consistency.
+Building rentAGame demonstrated that **strict state modeling, seamless escrow mechanics, and clear dispute workflows** are the foundation of a successful peer-to-peer marketplace.',
+                    'fr' => '# rentAGame — Conception d’une marketplace de location de jeux vidéo entre particuliers
+rentAGame est une **marketplace C2C conçue pour connecter les passionnés de jeux vidéo**, permettant de proposer et louer des jeux physiques au sein d\'un environnement fluide et sécurisé.
+## Le défi
+- Sécuriser les transactions et protéger les biens des propriétaires (gestion des cautions et risques de dégradation)
+- Gérer un cycle de réservation complexe (disponibilités, approbations, remises et retours)
+- Mettre en place un système de paiement avec retenue de garantie et reversement automatisé
+- Faciliter les échanges entre utilisateurs tout en encadrant la médiation en cas de litige
+- Offrir une expérience fluide sur mobile et desktop avec un back-office complet
+## L’approche
+- Cycle de réservation modélisé par des machines à états strictes (de la demande à la restitution)
+- Intégration financière complète avec Stripe (paiements, blocage des cautions, remboursements)
+- Recherche et catalogue interactifs avec filtres par plateforme, genre et géolocalisation
+- Messagerie en temps réel contextuelle à chaque réservation et notifications instantanées
+- Back-office d\'administration avec Filament pour la modération des annonces et la résolution des litiges
+## Ma contribution
+- Architecture complète de la base de données et de la logique métier (backend & frontend)
+- Développement des composants réactifs avec la stack TALL (Laravel, Livewire, Tailwind CSS)
+- Intégration de Stripe pour les flux de paiement et la gestion des cautions
+- Création du panneau d\'administration et de gestion des litiges sous Filament
+- Conception de la messagerie intégrée et des notifications push (FCM)
+- Couverture de tests automatisés avec Pest pour valider les règles financières et de réservation
+## Résultat
+Une plateforme clé en main qui :
+- Démocratise l\'accès aux jeux vidéo physiques à moindre coût
+- Sécurise propriétaires et locataires grâce aux cautions automatiques et aux évaluations
+- Automatise le cycle de vie complet de la location
+- Fournit aux administrateurs une visibilité totale sur l\'activité et les litiges
+## Conclusion
+Ce projet prouve que la réussite d\'une marketplace de partage repose avant tout sur **la rigueur des machines à états, la sécurité des flux financiers et la clarté de l\'expérience utilisateur**.',
+                    'ar' => '# rentAGame — تطوير منصة وسوق إلكتروني لتأجير ألعاب الفيديو بين الأفراد
+rentAGame هي **منصة وسوق مجتمعي يربط بين عشاق ألعاب الفيديو وأصحاب الألعاب**، ويتيح عرض وتأجير الأشرطة والأقراص الفيزيائية بأمان وموثوقية عالية.
+## التحدي
+- حماية ممتلكات الملاك من التلف أو الفقدان دون تعقيد تجربة الاستئجار
+- إدارة دورة الحجز المعقدة (التوافر الزمني، الموافقة، التسليم، والاسترجاع)
+- معالجة المدفوعات واحتجاز مبالغ التأمين (Security Deposits) وإعادة تحويلها
+- تسهيل التواصل والتنسيق المباشر بين الطرفين ضمن بيئة آمنة
+- توفير أدوات إشرافية لإدارة النزاعات وحل الخلافات وضمان جودة المنصة
+## الحل
+- نمذجة دورة الحجز وفق حالات دقيقة ومنظمة من الطلب حتى إتمام التسليم والتقييم
+- تكامل مالي مرن وآمن عبر Stripe لحجز مبالغ التأمين والدفع والتحويلات
+- محرك بحث متقدم مع فلاتر حسب المنصة (PlayStation, Xbox, Switch) والتصنيف والموقع
+- نظام محادثة فوري مخصص لكل حجز مع إشعارات دفع فورية (FCM)
+- لوحة تحكم إدارية متكاملة عبر Filament لمراقبة النشاط وحل النزاعات والتحكيم
+## مساهمتي
+- تصميم وهندسة كامل البنية التحتية البرمجية للواجهة والخلفية (Full-stack)
+- تطوير واجهات تفاعلية وسريعة باستخدام TALL Stack (Laravel, Livewire, Tailwind CSS)
+- دمج بوابة الدفع Stripe لإدارة الحجوزات، الودائع، وعمليات الاسترجاع
+- بناء لوحة التحكم الإدارية ونظام الوساطة في النزاعات عبر Filament
+- تطوير نظام المحادثة الفورية، التقييمات، والإشعارات
+- كتابة اختبارات آلية شاملة عبر Pest لضمان صحة التدفقات المالية والمنطقية
+## النتيجة
+منصة متكاملة تحقق:
+- بديلاً اقتصادياً مميزاً لشراء الألعاب عبر الإيجار المؤقت
+- حماية موثوقة لممتلكات المستخدمين عبر ودائع الضمان والتحقق من الهوية
+- تدفقاً سلساً لعملية التأجير من البحث حتى استرجاع اللعبة
+- سيطرة إدارية كاملة لإدارة النزاعات وضمان سلامة التعاملات
+## الخلاصة
+يوضح هذا المشروع أن نجاح أسواق المشاركة التشاركية (P2P) يعتمد أساساً على **دقة نمذجة الحالات، موثوقية المعاملات المالية، وسلاسة بناء الثقة بين المستخدمين**.',
+                ],
+            ],
+            [
+                'company' => null,
+                'slug' => Str::slug('SaaS Central'),
+                'type' => ProjectType::PROJECT,
+                'name' => 'SaaS Central',
+                'header' => [
+                    'en' => 'Centralized software licensing authority, release distribution platform, and client SDK.',
+                    'fr' => 'Plateforme centralisée de gestion de licences logicielles, distribution de versions et SDK client.',
+                    'ar' => 'منصة مركزية لإدارة تراخيص البرمجيات وتوزيع الإصدارات مع حزمة تطوير (SDK) للعملاء.',
+                ],
+                'description' => [
+                    'en' => 'End-to-end software licensing and distribution ecosystem combining a Filament authority platform with a PHP/Laravel & NativePHP client SDK for cryptographic EdDSA entitlements, challenge-response device binding, and offline activation.',
+                    'fr' => 'Écosystème complet de gestion de licences et de distribution logicielle alliant une plateforme d’administration Filament à un SDK client PHP/Laravel et NativePHP avec jetons EdDSA, liaison d’appareils par défi-réponse et activation hors ligne.',
+                    'ar' => 'منظومة متكاملة لترخيص وتوزيع البرمجيات تجمع بين لوحة تحكم مركزية بـ Filament وحزمة SDK لتطبيقات PHP/Laravel وNativePHP، مع توقيع رقمي EdDSA وربط الأجهزة والتفعيل دون اتصال.',
+                ],
+                'link' => 'null',
+                'main_tags' => [
+                    ProjectRole::BACKEND,
+                    ProjectRole::FULLSTACK,
+                ],
+                'is_featured' => false,
+                'is_in_progress' => false,
+                'tags' => [
+                    'Software Licensing',
+                    'Cryptography (Ed25519 / RSA)',
+                    'Laravel & Filament',
+                    'Client SDK',
+                    'NativePHP',
+                    'Offline Activation',
+                    'Release Management',
+                ],
+                'start' => '2026-10-16',
+                'end' => '2026-11-03',
+                'details' => [
+                    'en' => '# SaaS Central — Cryptographic Software Licensing Authority & Client SDK Ecosystem
+SaaS Central is a **complete software licensing, entitlement management, and release distribution ecosystem**, engineered as a unified platform pairing a centralized authority backend (**`saas-central`**) with a lightweight client integration package (**`saas-central/licensing`**).
+The project solves the problem of protecting commercial desktop (NativePHP) and web (Laravel/PHP) applications across both connected and air-gapped environments without relying on fragile phone-home checks.
+## The Challenge
+Distributing commercial on-premise and desktop PHP applications introduces critical security and operational challenges:
+- **Untrusted Client Environments**: Preventing license tampering, key sharing, or local bypasses when application code runs on customer hardware
+- **Air-Gapped & Offline Deployments**: Supporting machines with restricted or zero internet access while enforcing strict device capacity limits
+- **Cryptographic Key & Trust Management**: Establishing asymmetric trust for both entitlement verification and release binary authenticity without exposing private signing keys
+- **Seamless Application Gating**: Blocking unauthorized launches in NativePHP Desktop and Laravel web apps while offering a branded, frictionless activation flow
+- **Lifecycle & Audit Visibility**: Managing single-product and bundle grants, fixed-term expirations, suspensions, revocations, and device slot releases
+## The Approach
+The ecosystem was designed around a **zero-trust cryptographic protocol** split across the central authority server and the client SDK:
+- **Central Licensing & Catalog Authority (`saas-central`)**:
+  - Filament 5 administrative back-office for managing products, multi-product bundles, customers, signed releases, and license lifecycles
+  - One-time SHA-256 hashed license key issuance with immutable entitlement snapshots and granular revision tracking
+  - Versioned REST API (`/api/v1`) handling online challenge-response activations, offline activation payloads, state synchronization, and slot releases
+- **Cryptographic Challenge-Response & EdDSA JWTs**:
+  - Client devices generate RSA keypairs and sign time-limited server challenges using OpenSSL SHA-256 to prove device identity
+  - The authority issues compact **Ed25519 (EdDSA) signed entitlement JWTs** bound to the device public-key fingerprint, product code, capabilities, and validity window
+- **Client SDK & NativePHP Launch Gate (`saas-central/licensing`)**:
+  - Framework-agnostic PHP client and auto-discovered Laravel service provider (`LicensingClient`) for online activation, local network-free validation (`validateLocal()`), synchronization, and slot release
+  - **NativePHP Desktop v2 Startup Gate** (`NativeAppServiceProvider` & `NativePhpLaunchGate`) that validates local entitlements before opening application windows, failing closed into a bundled multilingual (EN/FR/AR with RTL) activation UI
+  -Runtime web middleware (`EnsureProductIsLicensed`), guided CLI installer (`saas-central:install`), and automated prebuild icon synchronization (`saas-central:sync-native-icon`)
+- **Air-Gapped Offline Activation & Signed Releases**:
+  - Three-step canonical JSON file exchange (`OfflineActivationRequest`) allowing disconnected target devices to generate signed request files and verify imported entitlement responses locally
+  - `SecureReleaseClient` verifying pinned Ed25519 release root keys, signed manifests, and SHA-256 artifact digests before streaming release downloads
+## My Contribution
+- Architected the end-to-end cryptographic licensing protocol, Ed25519/RSA signing workflows, and canonical proof verification across both repositories
+- Built the `saas-central` backend domain models, action-driven lifecycle engine, versioned REST APIs, and Filament 5 operations dashboard
+- Engineered the `saas-central/licensing` Composer SDK with zero-network local entitlement verification, atomic file stores, and idempotent retry handling
+- Developed the NativePHP Desktop v2 launch gate, Laravel runtime licensing middleware, and localized (EN/FR/AR) embedded installer/activation UI
+- Implemented the secure release distribution pipeline with authenticated keyset rotation and streaming SHA-256 digest verification
+- Wrote comprehensive Pest test suites covering cryptographic tamper resistance, challenge expiration, offline file exchange, and API contract lifecycles
+## Outcome
+Together, `saas-central` and `saas-central/licensing` deliver a production-ready licensing infrastructure that:
+- Secures NativePHP desktop and Laravel web products using asymmetric cryptography rather than easily bypassed boolean checks
+- Enables true offline operation and air-gapped activation while strictly binding entitlements to device key fingerprints
+- Centralizes product catalogs, bundle entitlements, customer audits, and release signing under a unified Filament control plane
+- Reduces integration into any new Laravel or NativePHP product to a single Composer package and Artisan setup command
+## Takeaways
+Designing a licensing system across both the authority server and the client runtime highlighted that **offline-first software protection depends on asymmetric cryptography, canonical payload signing, and fail-closed local state validation**.',
+                    'fr' => '# SaaS Central — Plateforme d’autorité de licences cryptographiques & SDK client
+SaaS Central est un **écosystème complet de gestion de licences logicielles, de contrôle des droits (entitlements) et de distribution de versions**, combinant une plateforme centrale d\'administration (**`saas-central`**) et un package SDK client (**`saas-central/licensing`**).
+## Le défi
+- Protéger les applications commerciales PHP/Laravel et NativePHP Desktop exécutées sur les machines des clients contre la falsification et le partage de clés
+- Supporter l\'activation et la validation sur des postes hors ligne (air-gapped) tout en respectant les limites d\'appareils autorisés
+- Garantir l\'authenticité des jetons de droits et des binaires de déploiement via une cryptographie asymétrique robuste
+- Bloquer le démarrage des applications non licenciées tout en offrant une interface d\'activation fluide et multilingue
+- Administrer le cycle de vie complet des licences (produits, bundles, durées fixes ou à vie, suspensions, révocations et audit)
+## L’approche
+- **Serveur d\'autorité & Back-office (`saas-central`)** : Administration sous Filament 5 (catalogue, bundles, clients, licences, clés de signature) et API REST v1 avec hachage SHA-256 des clés et instantanés de droits
+- **Protocole Défi-Réponse & Jetons EdDSA** : Preuve de possession de l\'appareil par signature RSA (OpenSSL SHA-256) et émission de JWT signés en **Ed25519 (EdDSA)** liés à l\'empreinte de clé publique de l\'appareil
+- **SDK Client & Gate NativePHP (`saas-central/licensing`)** : Validation locale hors réseau (`validateLocal()`), adaptateur de démarrage NativePHP Desktop v2 (`NativePhpLaunchGate`) en mode *fail-closed*, middleware web Laravel et commande d\'installation guidée (`saas-central:install`)
+- **Activation hors ligne & Releases signées** : Échange de fichiers JSON signés pour les environnements isolés et client de téléchargement sécurisé (`SecureReleaseClient`) vérifiant les manifestes signés et empreintes SHA-256
+- **Interface d\'activation embarquée** : UI d\'activation réactive avec branding dynamique et support natif Anglais, Français et Arabe (RTL)
+## Ma contribution
+- Conception du protocole cryptographique de bout en bout (Ed25519, RSA, signatures canoniques et idempotence)
+- Développement du backend `saas-central` sous Laravel 13 et Filament 5 (modèles, actions métier, API v1 et journalisation d\'audit)
+- Création du package Composer `saas-central/licensing` (client HTTP natif, stockage atomique, vérificateur de JWT et gestionnaire d\'état local)
+- Intégration du verrouillage au démarrage pour NativePHP Desktop v2, de la synchronisation d\'icônes prebuild et de l\'interface d\'activation multilingue
+- Mise en place d\'une suite complète de tests automatisés sous Pest (scénarios de falsification, expiration, hors ligne et cycle de vie API)
+## Résultat
+Une infrastructure de licence de bout en bout qui :
+- Sécurise les applications desktop et web grâce à des preuves cryptographiques vérifiables hors ligne
+- Permet l\'activation sur réseaux isolés par échange de fichiers signés liés à l\'appareil
+- Centralise la gestion commerciale des produits, bundles et versions logicielles dans un back-office unique
+- S\'intègre dans n\'importe quel projet Laravel ou NativePHP en quelques minutes
+## Conclusion
+Ce projet démontre que la protection d\'applications distribuées repose sur **la cryptographie asymétrique, la validation locale déterministe en mode fail-closed et une séparation stricte entre l\'autorité de signature et le client**.',
+                    'ar' => '# SaaS Central — منظومة مركزية لإدارة تراخيص البرمجيات وحزمة SDK للعملاء
+SaaS Central هي **منظومة متكاملة لإدارة تراخيص البرمجيات والتحقق من الصلاحيات وتوزيع الإصدارات**، تجمع بين منصة مركزية للإدارة (**`saas-central`**) وحزمة برمجية للعملاء (**`saas-central/licensing`**).
+## التحدي
+- حماية تطبيقات سطح المكتب (NativePHP) وتطبيقات الويب (Laravel) التي تعمل على أجهزة العملاء من التلاعب أو مشاركة مفاتيح الترخيص
+- دعم التفعيل والتحقق من التراخيص في البيئات المعزولة عن الإنترنت (Air-Gapped / Offline) مع ضبط عدد الأجهزة المسموح بها
+- بناء ثقة تشفيرية غير متماثلة (Asymmetric Cryptography) لتوقيع الصلاحيات والتحقق من سلامة ملفات الإصدارات
+- منع تشغيل التطبيقات غير المرخصة تلقائياً مع توفير واجهة تفعيل مدمجة وسلسة بعدة لغات
+- إدارة دورة حياة التراخيص بالكامل (المنتجات الفردية، الحزم Bundles، التراخيص المؤقتة أو الدائمة، الإيقاف، الإلغاء، وسجلات التدقيق)
+## الحل
+- **منصة الإدارة المركزية (`saas-central`)**: لوحة تحكم مبنية بـ Filament 5 لإدارة الكتالوج والعملاء والتراخيص والإصدارات، مع واجهات REST API v1 وتخزين آمن لمفاتيح الترخيص عبر SHA-256
+- **التحقق عبر Challenge-Response وتوقيع EdDSA**: إثبات هوية الجهاز عبر مفاتيح RSA وتوقيع التحديات، وإصدار شهادات صلاحيات رقمية بصيغة JWT موقعة بخوارزمية **Ed25519 (EdDSA)** ومرتبطة ببصمة المفتاح العام للجهاز
+- **حزمة العميل وبوابة NativePHP (`saas-central/licensing`)**: مكتبة PHP وLaravel توفر التحقق المحلي الفوري دون اتصال (`validateLocal()`)، وبوابة إقلاع لتطبيقات NativePHP Desktop v2 (`NativePhpLaunchGate`) تمنع فتح التطبيق عند غياب الترخيص وتوجه المستخدم لواجهة التفعيل، بالإضافة إلى Middleware للويب وأمر إعداد تفاعلي (`saas-central:install`)
+- **التفعيل دون اتصال وتأمين الإصدارات**: آلية تبادل ملفات JSON موقعة لتفعيل الأجهزة غير المتصلة بالإنترنت، مع عميل تحميل آمن (`SecureReleaseClient`) يتحقق من التوقيعات الرقمية وبصمة SHA-256 قبل اعتماد التحديثات
+- **واجهة تفعيل مدمجة متعددة اللغات**: شاشة تفعيل تدعم الهوية البصرية للمنتج وتعمل باللغات العربية (مع دعم RTL) والإنجليزية والفرنسية
+## مساهمتي
+- هندسة البروتوكول التشفيري المتكامل للتراخيص وتوقيعات Ed25519/RSA عبر المنصة المركزية وحزمة العميل
+- تطوير النظام الخلفي `saas-central` باستخدام Laravel 13 وFilament 5 وواجهات API v1 وسجلات التدقيق
+- بناء حزمة Composer القابلة لإعادة الاستخدام `saas-central/licensing` مع التخزين الذري الآمن والتحقق المحلي من التوقيعات
+- تطوير بوابة الحماية لتطبيقات NativePHP Desktop v2 ومزامنة أيقونات البناء وواجهة التفعيل المدمجة
+- كتابة اختبارات شاملة باستخدام Pest لتغطية حالات التلاعب التشفيري، انتهاء الصلاحية، والتفعيل المتصل وغير المتصل
+## النتيجة
+بنية تحتية متكاملة للترخيص تحقق:
+- حماية قوية لتطبيقات سطح المكتب والويب عبر التشفير غير المتماثل بدلاً من الفحوصات التقليدية القابلة للتجاوز
+- دعماً كاملاً للعمل والتفعيل دون اتصال بالإنترنت مع ربط صارم للترخيص ببصمة الجهاز
+- إدارة مركزية موحدة للمنتجات والحزم والعملاء والإصدارات من خلال لوحة تحكم احترافية
+- سهولة دمج نظام التراخيص في أي تطبيق Laravel أو NativePHP جديد خلال دقائق
+## الخلاصة
+يؤكد هذا المشروع أن حماية البرمجيات الموزعة تتطلب **اعتماد التشفير غير المتماثل، التحقق المحلي الصارم (Fail-Closed)، والفصل الواضح بين سلطة التوقيع وبيئة تشغيل العميل**.',
+                ],
+            ],
+            [
+                'company' => null,
+                'slug' => Str::slug('chaderna'),
+                'type' => ProjectType::PROJECT,
+                'name' => 'chaderna',
+                'header' => [
+                    'en' => 'AI-powered Algeria travel discovery, collaborative trip planning, and smart itinerary platform.',
+                    'fr' => 'Plateforme intelligente de découverte touristique en Algérie, de planification collaborative et d’itinéraires assistés par IA.',
+                    'ar' => 'منصة ذكية لاكتشاف السياحة في الجزائر، التخطيط التعاوني للرحلات، وبناء المسارات السياحية بالذكاء الاصطناعي.',
+                ],
+                'description' => [
+                    'en' => 'Full-stack travel ecosystem pairing a Laravel & Filament backend platform with a mobile-first Vue 3 & TypeScript consumer app for mood-based discovery, swipe exploration, collaborative itineraries, group expense splitting, and AI travel assistance across Algeria.',
+                    'fr' => 'Écosystème touristique complet alliant un backend Laravel & Filament à une application mobile-first Vue 3 & TypeScript pour la découverte par humeur, la planification collaborative, le partage des dépenses et l’assistance voyage par IA à travers l’Algérie.',
+                    'ar' => 'منظومة سياحية متكاملة تجمع بين منصة خلفية بـ Laravel وFilament وتطبيق ويب تفاعلي بـ Vue 3 وTypeScript لاكتشاف الوجهات حسب المزاج، التخطيط التعاوني للرحلات، تقسيم المصاريف، والمساعد السياحي الذكي عبر ولايات الجزائر.',
+                ],
+                'link' => 'null',
+                'main_tags' => [
+                    ProjectRole::FULLSTACK,
+                ],
+                'is_featured' => true,
+                'is_in_progress' => true,
+                'tags' => [
+                    'Laravel & Filament',
+                    'Vue 3 & TypeScript',
+                    'AI Travel Agent',
+                    'Collaborative Planning',
+                    'Expense Splitting',
+                    'Geospatial & Leaflet',
+                    'Tailwind v4',
+                ],
+                'start' => '2026-09-25',
+                'end' => '2026-11-18',
+                'details' => [
+                    'en' => '# chaderna — AI-Powered Travel Discovery & Collaborative Trip Planning Ecosystem
+chaderna is a **comprehensive travel discovery and collaborative trip-planning platform for Algeria**, architected as a decoupled full-stack ecosystem pairing a canonical **Laravel 13 + Filament 5 backend API and administration platform** with a **mobile-first Vue 3 + TypeScript consumer application**.
+The project addresses fragmented local tourism data and the friction of coordinating group travel by combining curated geospatial discovery, real-time itinerary collaboration, group expense settlements, and conversational AI planning into one seamless experience.
+## The Challenge
+Building a modern travel and group-planning platform tailored to Algerian destinations introduces several product and engineering challenges:
+- **Fragmented Local Discovery**: Aggregating, verifying, and organizing places, seasonal opening hours, and activities across 58 Wilayas and communes into rich, mood-driven recommendations
+- **Single-Day vs. Multi-Day Planning Friction**: Allowing users to spin up lightweight single-day "Quick Plans" on the go while also supporting complex multi-day group trips
+- **Group Coordination & Consensus**: Managing trip invitations, collaborative itinerary building, activity proposals, and democratic group voting without chaotic external chat threads
+- **Shared Travel Finances**: Tracking multi-payer group expenses, custom split ratios, real-time member balances, and debt settlements during a trip
+- **Intelligent Personalization & Governance**: Providing context-aware AI travel assistance while giving administrators and B2B partners tools to moderate community submissions and manage promoted listings
+## The Approach
+chaderna was engineered with a **decoupled API-first and mobile-first architecture**, separating the high-throughput operational backend from an Atomic Design consumer client.
+Key architectural and product decisions included:
+- **Mood & Swipe Discovery Engine**: Personalized exploration filtering destinations, places, and timed activity occurrences by mood, tags, Wilaya availability (`kazistm/algeria-geo`), and seasonal rules, accessible via feed browsing, interactive swipe decks, and Leaflet maps
+- **Quick Plans & Live Execution Engine**: Instant single-day itinerary builder with offline-to-online sync, dynamic schedule recalculation, live progress tracking during execution, and one-click conversion into full multi-day trips
+- **Collaborative Trips & Proposal Voting**: Multi-member trip workspaces featuring day-by-day itinerary scheduling, member role management, and a proposal/voting system for group decision-making
+- **Integrated Group Budgeting & Settlements**: Built-in financial ledger supporting categorized trip budgets, custom expense shares across members, automated net balance calculation, and settlement recording
+- **AI Travel Copilot (`Laravel AI SDK`)**: Contextual AI explanations for place recommendations, itinerary pacing, and budget health, paired with an interactive "Ask Agent" conversational assistant capable of executing planning actions
+- **Clustered Filament 5 Control Plane & Data Pipelines**: Four domain clusters (`Travel`, `Content`, `Partners`, `System`) managing external data source ingestion, community place submissions, content reports, B2B partner subscriptions, and audit logs
+From a technical perspective:
+- **Backend Platform**: Built on **Laravel 13**, **PHP 8.4+**, **Filament 5**, **Laravel Sanctum**, **Fortify**, and **Socialite** (OAuth), powered by action-oriented domain logic (`app/Actions/*`)
+- **Consumer Application**: Built on **Vue 3 (Composition API)**, **TypeScript**, **Pinia 3**, **Vue Router 4**, and **Tailwind CSS v4** with OKLCH semantic tokens and strict **Atomic Design** (Atoms, Molecules, Organisms, AppShells)
+- **Real-Time & Push Notifications**: Integrated **Firebase Cloud Messaging (FCM)** for trip invitations, friend requests, proposal votes, and live plan updates
+- **Quality Assurance**: Backed by automated **Pest** feature/unit test suites on the backend and **Vitest + vue-tsc** verification on the client
+## My Contribution
+- Architected the decoupled backend REST API (`/api/v1`) and the Atomic Design Vue 3 + TypeScript consumer application
+- Engineered the discovery engine, geospatial Wilaya/commune integration, swipe preference tracking, and interactive Leaflet map views
+- Built the Quick Plan execution workflow, dynamic schedule recalculation engine, and multi-day collaborative Trip state management
+- Implemented the group budgeting, multi-member expense splitting, balance calculation, and settlement engine
+- Integrated the Laravel AI SDK for contextual recommendation/itinerary/budget explanations and actionable conversational chat
+- Developed the clustered Filament 5 administration back-office covering catalog curation, data ingestion pipelines, moderation, and B2B partner monetization
+- Wrote comprehensive Pest and Vitest test suites covering API contracts, collaborative permissions, financial calculations, and UI components
+## Outcome
+The platform delivers a unified end-to-end travel ecosystem that:
+- Transforms how travelers discover Algerian destinations through mood-driven feeds, swipe cards, and interactive maps
+- Eliminates group travel friction by unifying itinerary proposals, voting, live schedule execution, and expense splitting in one app
+- Enhances decision-making with an integrated AI travel assistant that explains recommendations and optimizes itineraries
+- Provides a scalable back-office for content moderation, external data synchronization, and partner monetization
+## Takeaways
+Modern consumer travel applications require more than static directories—they thrive on **contextual discovery, frictionless social coordination, and actionable AI**.
+Building chaderna demonstrated how pairing a **strict action-driven Laravel + Filament backend with a type-safe Atomic Design Vue 3 client** enables complex collaborative and AI-assisted workflows with a polished mobile-first user experience.',
+                    'fr' => '# chaderna — Écosystème intelligent de découverte touristique et de planification collaborative
+chaderna est une **plateforme complète de découverte touristique et de planification de voyages collaboratifs en Algérie**, conçue autour d\'une architecture découplée associant un **backend API Laravel 13 + Filament 5** à une **application cliente mobile-first en Vue 3 + TypeScript**.
+## Le défi
+- Centraliser et structurer les données touristiques locales (lieux, horaires saisonniers, événements) à travers les 58 wilayas et communes d\'Algérie
+- Offrir à la fois une planification rapide à la journée (*Quick Plans*) et une gestion complète de voyages de groupe sur plusieurs jours
+- Coordonner les décisions de groupe (invitations, propositions d\'étapes, votes démocratiques et ajustements d\'horaires en temps réel)
+- Gérer la comptabilité de voyage entre amis (budgets, partage personnalisé des dépenses, calcul des soldes et remboursements)
+- Intégrer un assistant IA contextuel tout en fournissant un back-office robuste pour la modération et les partenaires B2B
+## L’approche
+- **Moteur de découverte par humeur & Swipe** : Exploration personnalisée par wilaya (`kazistm/algeria-geo`), humeur, tags et saisonnalité via un flux interactif, un mode *swipe* et une carte Leaflet
+- **Quick Plans & Exécution en direct** : Générateur d\'itinéraires d\'une journée avec recalcul automatique des horaires, suivi de progression sur le terrain et conversion en voyage multi-jours
+- **Voyages collaboratifs & Système de vote** : Espaces partagés permettant aux membres de proposer des activités, voter sur l\'itinéraire et synchroniser leur programme jour par jour
+- **Gestion du budget & Partage des frais** : Suivi des dépenses de groupe, répartition personnalisée entre participants, calcul automatique des équilibres financiers et règlement des dettes
+- **Copilote IA (`Laravel AI SDK`)** : Explications intelligentes des recommandations, de l\'équilibre budgétaire et du rythme d\'itinéraire, complétées par un agent conversationnel capable d\'exécuter des actions
+- **Back-office Filament 5 & Pipelines de données** : Administration organisée en clusters (`Travel`, `Content`, `Partners`, `System`) gérant l\'ingestion de sources externes, les soumissions communautaires et les abonnements partenaires
+## Ma contribution
+- Architecture complète de l\'API REST (`/api/v1`) sous Laravel 13 et de la SPA mobile-first Vue 3 / TypeScript suivant l\'Atomic Design
+- Développement du moteur de découverte géospatiale, du système de swipe et de la cartographie interactive Leaflet
+- Conception du moteur de *Quick Plan*, du recalcul dynamique d\'horaires et des fonctionnalités collaboratives de voyage (propositions et votes)
+- Implémentation du module financier de gestion de budget, partage de dépenses et calcul des remboursements entre membres
+- Intégration du SDK Laravel AI pour l\'assistant conversationnel et les explications contextuelles, ainsi que Firebase (FCM) pour les notifications push
+- Création du portail d\'administration Filament 5 et couverture de tests automatisés avec Pest et Vitest
+## Résultat
+Un écosystème touristique clé en main qui :
+- Valorise le patrimoine touristique algérien via une expérience mobile moderne, fluide et personnalisée
+- Réunit dans une seule application la découverte, la construction d\'itinéraires à plusieurs et la gestion des dépenses de groupe
+- Accompagne les voyageurs grâce à une IA explicative et actionnable à chaque étape du séjour
+- Offre aux administrateurs et partenaires une plateforme structurée pour l\'enrichissement et la monétisation du catalogue
+## Conclusion
+Ce projet démontre qu\'une plateforme touristique moderne gagne en impact lorsqu\'elle combine **découverte contextuelle, collaboration sociale en temps réel et intelligence artificielle** au sein d\'une architecture découplée Laravel et Vue 3.',
+                    'ar' => '# chaderna — منظومة ذكية لاكتشاف السياحة والتخطيط التعاوني للرحلات في الجزائر
+chaderna هي **منصة متكاملة لاكتشاف الوجهات السياحية والتخطيط التعاوني للرحلات في الجزائر**، صُممت ببنية برمجية مفصولة (Decoupled Architecture) تجمع بين **منصة خلفية ولوحة تحكم مبنية بـ Laravel 13 وFilament 5** و**تطبيق موجه للمستخدمين (Mobile-First) مبني بـ Vue 3 وTypeScript**.
+## التحدي
+- تجميع وتنظيم البيانات السياحية المحلية (الأماكن، أوقات العمل الموسمية، والفعاليات) عبر 58 ولاية وبلدية في الجزائر ضمن تجربة استكشاف ذكية
+- التوفيق بين التخطيط السريع لليوم الواحد (*Quick Plans*) والتخطيط الجماعي المفصل للرحلات متعددة الأيام
+- تسهيل التنسيق بين الأصدقاء وأعضاء الرحلة (الدعوات، اقتراح الأنشطة، التصويت الجماعي، وتعديل الجداول الزمنية)
+- إدارة المصاريف المشتركة أثناء الرحلة (تحديد الميزانية، تقسيم النفقات بنسب مخصصة، حساب الأرصدة، وتسوية الديون)
+- دمج مساعد ذكاء اصطناعي سياقي مع توفير لوحة تحكم إدارية لمراجعة مساهمات المجتمع وإدارة اشتراكات الشركاء
+## الحل
+- **محرك استكشاف حسب المزاج والموقع**: تصفح مخصص حسب الولاية (`kazistm/algeria-geo`) والمزاج والوسوم والموسم عبر واجهة البطاقات التفاعلية (Swipe)، قوائم الاستكشاف، والخرائط التفاعلية (Leaflet)
+- **التخطيط السريع (Quick Plans) والتنفيذ الحي**: بناء مسارات يومية فورية مع إعادة حساب الأوقات تلقائياً، تتبع التقدم أثناء الزيارة، وإمكانية تحويل الخطة إلى رحلة كاملة متعددة الأيام
+- **الرحلات التعاونية ونظام التصويت**: مساحة عمل مشتركة تتيح لأعضاء الرحلة بناء الجدول اليومي، طرح المقترحات، والتصويت عليها بشكل تفاعلي
+- **إدارة الميزانية وتقسيم المصاريف**: نظام محاسبي مدمج لتسجيل نفقات الرحلة، توزيع الحصص بين المشاركين، وحساب المستحقات والتسويات المالية بدقة
+- **المساعد السياحي بالذكاء الاصطناعي (`Laravel AI SDK`)**: تحليلات ذكية لتفسير التوصيات وتوازن المسار والميزانية، مع محادثة تفاعلية قادرة على تنفيذ إجراءات التخطيط مباشرة
+- **لوحة تحكم Filament 5 ومزامنة البيانات**: إدارة مقسمة إلى قطاعات (`Travel`, `Content`, `Partners`, `System`) لإدارة مصادر البيانات الخارجية، مقترحات المستخدمين، البلاغات، وخطط اشتراك الشركاء
+## مساهمتي
+- هندسة وتطوير واجهات REST API (`/api/v1`) باستخدام Laravel 13 وتطبيق الويب التفاعلي باستخدام Vue 3 وTypeScript وPinia وفق منهجية Atomic Design
+- بناء محرك الاستكشاف الجغرافي، نظام السحب التفاعلي (Swipe)، والخرائط التفاعلية عبر Leaflet
+- تطوير محرك الخطط السريعة (Quick Plans)، خوارزميات جدولة الأوقات، ونظام الرحلات الجماعية والتصويت
+- برمجة نظام الميزانية المشتركة، تقسيم المصاريف، وحساب التسويات المالية بين أعضاء الرحلة
+- دمج Laravel AI SDK لتشغيل المساعد السياحي الذكي ودمج إشعارات الدفع الفورية عبر Firebase (FCM)
+- بناء لوحة الإدارة الشاملة بـ Filament 5 وكتابة اختبارات آلية شاملة باستخدام Pest وVitest
+## النتيجة
+منظومة سياحية متكاملة تحقق:
+- تجربة عصرية ومبتكرة لاكتشاف المعالم والوجهات السياحية في الجزائر حسب اهتمامات ومزاج المستخدم
+- توحيد مراحل السفر الجماعي من الاستكشاف والتصويت على المسار إلى متابعة التنفيذ وتقسيم المصاريف في تطبيق واحد
+- إثراء تجربة المسافر عبر ذكاء اصطناعي يشرح الخيارات ويساعد في تحسين جدول الرحلة وميزانيتها
+- بنية إدارية وتجارية قابلة للتوسع لإدارة المحتوى السياحي وشراكات المؤسسات
+## الخلاصة
+يوضح مشروع chaderna أن نجاح تطبيقات السياحة الحديثة يعتمد على **الجمع بين الاستكشاف الذكي، التخطيط الاجتماعي التفاعلي، والذكاء الاصطناعي السياقي** ضمن بنية تقنية متينة تجمع بين قوة Laravel ومرونة Vue 3.',
+                ],
+            ],
+
+            [
+                'company' => null,
+                'slug' => Str::slug('Kasa Pos'),
+                'type' => ProjectType::PROJECT,
+                'name' => 'Kasa Pos',
+                'header' => [
+                    'en' => 'Unified point-of-sale, kitchen display, and inventory management platform for retail and hospitality.',
+                    'fr' => 'Plateforme unifiée de point de vente (POS), d’affichage cuisine (KDS) et de gestion des stocks pour le commerce et la restauration.',
+                    'ar' => 'منصة موحدة لنقاط البيع (POS)، شاشات المطبخ (KDS)، وإدارة المخزون والإنتاج للمطاعم وقطاع التجزئة.',
+                ],
+                'description' => [
+                    'en' => 'Full-featured POS and back-office management system combining fast counter checkout, interactive floor plan and table service, real-time Kitchen Display System (KDS), versioned recipe costing, batch production, and multi-location inventory control.',
+                    'fr' => 'Système complet de caisse et de gestion back-office intégrant l’encaissement rapide au comptoir, le service à table avec plan de salle interactif, l’affichage cuisine (KDS) en temps réel, le calcul du coût des recettes versionnées, la production par lots et la gestion des stocks multi-emplacements.',
+                    'ar' => 'نظام متكامل لنقاط البيع وإدارة العمليات يجمع بين البيع السريع، إدارة الطاولات والصالات التفاعلية، شاشات تحضير الطلبات الفورية (KDS)، تسعير الوصفات متعددة الإصدارات، الإنتاج التشغيلي، والرقابة المخزنية متعددة المواقع.',
+                ],
+                'link' => null,
+                'main_tags' => [
+                    ProjectRole::FULLSTACK,
+                ],
+                'is_featured' => false,
+                'is_in_progress' => true,
+                'tags' => [
+                    'POS & Hospitality',
+                    'Laravel',
+                    'Inertia.js',
+                    'Vue 3',
+                    'Tailwind CSS',
+                    'KDS & Floor Plan',
+                    'Inventory & ERP',
+                ],
+                'start' => '2026-10-28',
+                'end' => '2026-11-18',
+                'details' => [
+                    'en' => '# Chaderna — Unified POS, Kitchen Display & Inventory Operations Platform
+Chaderna is a **modern point-of-sale and operational management platform** engineered for cafés, restaurants, bakeries, and retail businesses, bridging frontline counter speed with deep back-office inventory and production control.
+The project addresses the fragmentation between front-of-house checkout terminals, kitchen preparation stations, and back-office stock management by unifying them into a single, modular, trilingual (EN/FR/AR) system.
+## The Challenge
+Building a production-grade hospitality and retail POS requires solving high-concurrency operational and financial challenges:
+- **Frontline Speed & Resilience**: Enabling rapid order entry, modifier selection, split payments, and working order holds without UI lag
+- **Complex Pricing & Catalog Rules**: Resolving dynamic price lists, product variants, modifier groups, and bundled combos in real time
+- **Kitchen & Floor Coordination**: Synchronizing table sessions, floor layouts, and multi-station preparation tickets (KDS) seamlessly
+- **Granular Stock & Recipe Costing**: Tracking raw ingredients across multiple locations with unit conversions, versioned recipes, batch production, waste logging, and stock audits
+- **Station Security & Auditability**: Enforcing PIN-based fast station switching, role-based access control, and manager override authorizations for sensitive operations (voids, discounts, price overrides, refunds, cash drawer access)
+## The Approach
+Chaderna was architected around **domain-driven service layers and strict transactional integrity**, ensuring every sale, stock movement, and kitchen ticket remains auditable and consistent.
+Key architectural and product decisions included:
+- **Modular Business Onboarding**: Preset-driven setup wizard that tailors active modules, tax profiles, currencies, and appearance to the business type
+- **Dual Frontline Modes (Counter & Table Service)**: Dedicated touch-friendly POS counter alongside an interactive service-area floor plan for managing table occupancy, open tabs, and order settlement
+- **Real-Time Kitchen Display System (KDS)**: Station-routed preparation tickets with live stream updates and line-level status transitions
+- **End-to-End Supply & Production Pipeline**: Versioned recipe builder with automated cost calculation, batch production workflows (converting raw inputs into finished outputs), supplier purchase orders, and multi-step stock count approvals
+- **Smart Catalog Import Engine**: Spreadsheet parser (`PhpSpreadsheet`) with enum detection, entity analysis, validation previews, and reusable mapping profiles
+From a technical perspective:
+- Built on **Laravel 13**, **Inertia.js v3**, **Vue 3**, and **Tailwind CSS v4** (`shadcn-vue` / `reka-ui`)
+- Engineered with idempotent checkout pipelines, sequential document numbering, and immutable audit event logs
+- Full internationalization (i18n) with **English, French, and RTL Arabic** support across management and POS interfaces
+- Verified by comprehensive **PHPUnit** feature/unit test suites and **Vitest** frontend component tests
+## My Contribution
+- Designed and built the full-stack architecture across catalog, pricing, POS checkout, table service, KDS, inventory, recipes, production, and purchasing domains
+- Implemented the interactive Vue 3 POS terminal, table layout editor, and real-time KDS station views using Inertia.js
+- Engineered the dynamic pricing resolver, recipe versioning and costing engine, and unit conversion system
+- Built the PIN-based station authentication, manager override workflows, and granular role-permission matrix
+- Created the multi-step spreadsheet catalog importer/exporter with profile persistence
+- Wrote automated backend (PHPUnit) and frontend (Vitest) test suites covering critical financial, inventory, and operational flows
+## Outcome
+The platform delivers a cohesive operational ecosystem that:
+- Accelerates frontline checkout and table turnover with an intuitive, zero-friction POS interface
+- Eliminates kitchen communication bottlenecks through station-specific KDS routing
+- Gives business owners exact visibility into food costs, batch yields, shrinkage/waste, and multi-location stock levels
+- Protects revenue through strict manager override controls and comprehensive audit trails
+## Takeaways
+Hospitality and retail systems demand **absolute precision in state transitions, inventory ledger math, and frontline ergonomics**.
+Building Chaderna demonstrated that combining a reactive Single-Page Application feel (Inertia + Vue 3) with a strictly typed, service-oriented Laravel backend produces a fast, resilient, and deeply capable ERP/POS solution.',
+                    'fr' => '# Chaderna — Plateforme unifiée de Point de Vente (POS), KDS et Gestion des Stocks
+Chaderna est une **plateforme moderne de point de vente et de gestion opérationnelle** conçue pour les cafés, restaurants, boulangeries et commerces de détail, alliant la rapidité d\'encaissement en frontal à la rigueur d\'un ERP de gestion de stock et de production en back-office.
+## Le défi
+- Assurer une prise de commande ultra-rapide au comptoir (variantes, modificateurs, menus/combos, commandes en attente et paiements multiples)
+- Coordonner en temps réel la salle (plan de table interactif) et les postes de préparation en cuisine (KDS)
+- Gérer des règles tarifaires dynamiques (listes de prix, promotions, remises et contournements managériaux)
+- Suivre les stocks au gramme près sur plusieurs emplacements avec conversions d\'unités, fiches recettes versionnées, production par lots, pertes et inventaires
+- Sécuriser les terminaux avec changement rapide d\'employé par code PIN, contrôle d\'accès par rôle et autorisation managériale pour les opérations sensibles (annulations, remboursements, ouverture de tiroir-caisse)
+## L’approche
+- Assistant d\'initialisation modulaire adaptant l\'application au profil de l\'établissement
+- Double interface d\'encaissement : comptoir rapide et gestion de salle par zones avec suivi des sessions de table
+- Système d\'affichage cuisine (KDS) routé par poste de préparation avec flux en temps réel
+- Chaîne complète d\'approvisionnement et de production : commandes fournisseurs, recettes versionnées avec calcul automatique des coûts, lots de production et audits de stock
+- Moteur d\'import/export catalogue intelligent (analyse d\'entités, validation préalable et profils de mappage réutilisables)
+- Architecture technique moderne basée sur **Laravel 13, Inertia.js v3, Vue 3 et Tailwind CSS v4**, entièrement trilingue (FR/EN/AR avec support RTL)
+## Ma contribution
+- Conception et développement full-stack de l\'ensemble des domaines métiers (Catalogue, Tarification, POS, Tables, KDS, Stocks, Recettes, Production, Achats)
+- Création des interfaces réactives Vue 3 / Inertia pour la caisse tactile, l\'éditeur de plan de salle et les écrans KDS
+- Développement du moteur de résolution de prix, du calculateur de coût de revient des recettes et du système de conversion d\'unités
+- Mise en place de la sécurité des terminaux (verrouillage PIN, approbation superviseur et journal d\'audit immuable)
+- Couverture de tests automatisés complète côté serveur (**PHPUnit**) et côté client (**Vitest**)
+## Résultat
+Une solution clé en main qui :
+- Fluidifie l\'encaissement et le service à table grâce à une ergonomie pensée pour le terrain
+- Synchronise instantanément la prise de commande avec les postes de préparation en cuisine
+- Maîtrise les coûts matières, la production interne, les pertes et les niveaux de stock multi-sites
+- Sécurise le chiffre d\'affaires grâce aux validations managériales et à la traçabilité complète des opérations
+## Conclusion
+Ce projet démontre que la réussite d\'un système POS/ERP repose sur **l\'équilibre entre une ergonomie frontale immédiate, la précision mathématique des mouvements de stock et une traçabilité transactionnelle sans faille**.',
+                    'ar' => '# Chaderna — منصة موحدة لنقاط البيع (POS)، شاشات المطبخ (KDS) وإدارة المخزون والإنتاج
+Chaderna هي **منصة متطورة لنقاط البيع وإدارة العمليات التشغيلية** مصممة للمقاهي، المطاعم، المخابز، ومتاجر التجزئة، حيث تجمع بين سرعة الكاشير في الواجهة الأمامية ودقة أنظمة تخطيط الموارد (ERP) في إدارة المخزون والوصفات والإنتاج.
+## التحدي
+- توفير تجربة بيع فورية وسريعة تدعم المتغيرات، الإضافات (Modifiers)، الوجبات المدمجة (Combos)، تعليق الطلبات، وتعدد طرق الدفع
+- الربط اللحظي بين خدمة الطاولات (مخطط الصالات التفاعلي) وشاشات التحضير في المطبخ (KDS) حسب كل محطة عمل
+- إدارة قوائم الأسعار الديناميكية وحساب التكاليف بدقة عالية
+- تتبع المخزون عبر مواقع متعددة مع تحويل الوحدات، إدارة الوصفات المعتمدة على الإصدارات، تشغيل دفعات الإنتاج، تسجيل الهدر، والجرد المخزني
+- تأمين محطات العمل عبر التبديل السريع برمز PIN، صلاحيات الأدوار الدقيقة، وتفويض المدير للعمليات الحساسة (الإلغاء، الخصومات، تعديل الأسعار، الاسترجاع، وفتح درج النقدية)
+## الحل
+- معالج إعداد ذكي يضبط وحدات النظام وإعدادات الضرائب والعملة حسب طبيعة النشاط التجاري
+- واجهتا تشغيل متكاملتان: نقطة بيع سريعة (Counter POS) ونظام إدارة الصالات والطاولات التفاعلي
+- نظام شاشات مطبخ (KDS) فوري يوجه التذاكر تلقائياً إلى محطات التحضير المختصة مع تحديث مباشر للحالات
+- دورة إمداد وإنتاج متكاملة تشمل: أوامر الشراء والموردين، هندسة الوصفات وحساب تكلفتها، الإنتاج التشغيلي، واعتماد الجرد المخزني
+- محرك استيراد وتصدير ذكي للمنتجات عبر جداول البيانات مع التحقق المسبق وحفظ قوالب المطابقة
+- بنية تقنية حديثة تعتمد على **Laravel 13 و Inertia.js v3 و Vue 3 و Tailwind CSS v4** مع دعم كامل للغات الثلاث (العربية بواجهة RTL، الفرنسية، والإنجليزية)
+## مساهمتي
+- هندسة وتطوير النظام بالكامل (Full-stack) عبر وحدات الكتالوج، التسعير، نقاط البيع، الطاولات، شاشات المطبخ، المخزون، الوصفات، الإنتاج، والمشتريات
+- بناء واجهات تفاعلية سريعة الاستجابة باستخدام Vue 3 و Inertia.js لشاشة الكاشير، مصمم الصالات، وشاشات التحضير
+- تطوير محرك التسعير الديناميكي، نظام حساب تكاليف الوصفات وإصداراتها، ومحول وحدات القياس
+- بناء نظام أمان المحطات عبر رمز PIN، آليات تفويض المشرفين، وسجل التدقيق الشامل (Audit Log)
+- كتابة اختبارات آلية شاملة للواجهة الخلفية (**PHPUnit**) والواجهة الأمامية (**Vitest**) لضمان سلامة العمليات المالية والمخزنية
+## النتيجة
+منظومة تشغيلية متكاملة تحقق:
+- تسريع عمليات البيع وخدمة الطاولات بواجهة مصممة خصيصاً لبيئات العمل السريعة
+- القضاء على أخطاء التواصل مع المطبخ عبر التوجيه الآلي الفوري لتذاكر التحضير
+- رقابة دقيقة على تكاليف المواد الخام، كميات الإنتاج، نسب الهدر، وأرصدة المخزون في كل موقع
+- حماية الإيرادات وضبط العمليات الحساسة عبر نظام صلاحيات وتفويض محكم
+## الخلاصة
+يثبت مشروع Chaderna أن بناء أنظمة نقاط البيع والضيافة الناجحة يتطلب **الجمع بين سلاسة وسرعة الواجهة التفاعلية، الدقة المحاسبية والمخزنية الصارمة، وأمان العمليات الميدانية**.',
                 ],
             ],
         ];
