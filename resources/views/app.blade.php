@@ -83,19 +83,28 @@
         rel="shortcut icon"
         href="{{ asset('assets/images/logo/favicon.ico') }}"
     >
-    <link rel="preload" as="image" href="/assets/images/portrait-2.webp" media="(min-width: 768px)"
-          fetchpriority="high">
+
     @if (request()->routeIs('home'))
         <link
             rel="preload"
             as="image"
             href="{{ asset('assets/images/portrait-2.webp') }}"
-            imagesizes="(min-width: 1024px) 512px, (min-width: 768px) 480px, calc(100vw - 2rem)"
+            media="(min-width: 768px)"
+            fetchpriority="high"
         >
         <link
             rel="preload"
             as="image"
             href="{{ asset('assets/svg/home-hero-gradient.svg') }}"
+            fetchpriority="high"
+        >
+    @elseif (request()->routeIs('about'))
+        <link
+            rel="preload"
+            as="image"
+            href="{{ asset('assets/images/portrait-2.webp') }}"
+            media="(min-width: 768px)"
+            fetchpriority="high"
         >
     @endif
 
